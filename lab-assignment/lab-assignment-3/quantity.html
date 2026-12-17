@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quantity Stepper</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        #quantity {
+            font-size: 22px;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Quantity Stepper</h2>
+
+    <button id="minus">-</button>
+    <span id="quantity">1</span>
+    <button id="plus">+</button>
+
+    <script>
+        let quantity = 1;
+
+        let quantityDisplay = document.getElementById("quantity");
+        let plusButton = document.getElementById("plus");
+        let minusButton = document.getElementById("minus");
+
+        plusButton.addEventListener("click", function() {
+            quantity++;
+            quantityDisplay.textContent = quantity;
+        });
+
+        minusButton.addEventListener("click", function() {
+            if (quantity > 1) {
+                quantity--;
+                quantityDisplay.textContent = quantity;
+            }
+        });
+    </script>
+
+</body>
+</html>

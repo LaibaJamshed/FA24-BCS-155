@@ -1,7 +1,13 @@
+<<<<<<< HEAD
 
 # Lab Mid Term - Outfitters: Navigation, Checkout and Cart
 
 - **Name:** LAIBA JAMSHED
+=======
+# Lab Mid Term - Outfitters: Navigation, Checkout and Cart
+
+- **Name:** [add your name]
+>>>>>>> e66bec8 (midterm: final chnages)
 - **Roll number:** FA24-BCS-155
 - **N:** 55
 - **BP:** 600 + 55 = **655px**
@@ -58,4 +64,8 @@ Claude (Anthropic).
 
 ## Running it
 
+<<<<<<< HEAD
 Open `index.html` in a browser (it needs internet for the Bootstrap files). Click the cart icon to open the mini-cart and go to the checkout page.
+=======
+Open `index.html` in a browser (it needs internet for the Bootstrap files). Click the cart icon to open the mini-cart and go to the checkout page.
+>>>>>>> e66bec8 (midterm: final chnages)

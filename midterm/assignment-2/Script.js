@@ -1,10 +1,8 @@
-// cart badge + mini cart for the listing page
-
-// N from the assignment sheet. Each product can be added (N mod 4) + 2 times.
+// (N mod 4) + 2 times.
 const N = 14;
 const MAX_PER_PRODUCT = (N % 4) + 2;
 
-// every item in the cart is one object: { id, name, price }
+
 let cart = [];
 
 const cartLink = document.getElementById('cartLink');
@@ -28,10 +26,9 @@ function countOf(id) {
 }
 
 
-// redraws everything that depends on the cart array
+
 function renderCart() {
 
-    // list in the mini cart
     miniCartList.innerHTML = '';
 
     cart.forEach(function (item, index) {
@@ -57,7 +54,6 @@ function renderCart() {
 
     miniCartEmpty.hidden = cart.length > 0;
 
-    // total
     const total = cart.reduce(function (sum, item) {
         return sum + item.price;
     }, 0);
@@ -81,8 +77,6 @@ function renderCart() {
     });
 }
 
-
-// add to cart
 cards.forEach(function (card) {
     const button = card.querySelector('.btn');
 
@@ -115,8 +109,6 @@ miniCartList.addEventListener('click', function (e) {
     renderCart();
 });
 
-
-// open / close the mini cart
 function togglePanel() {
     const willOpen = miniCart.hidden;
     miniCart.hidden = !willOpen;

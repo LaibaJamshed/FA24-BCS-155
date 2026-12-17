@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Product Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+        }
+
+        input {
+            padding: 10px;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Search Products</h2>
+
+    <input type="text" id="searchBox" placeholder="Search for a product">
+
+    <ul id="productList"></ul>
+
+    <script>
+        let products = [
+            "Laptop",
+            "Mobile Phone",
+            "Headphones",
+            "Keyboard",
+            "Mouse",
+            "Smart Watch",
+            "Tablet",
+            "Charger",
+            "USB Cable",
+            "Speaker"
+        ];
+
+        let searchBox = document.getElementById("searchBox");
+        let productList = document.getElementById("productList");
+
+        function showProducts(items) {
+            productList.innerHTML = "";
+
+            items.forEach(function(product) {
+                let li = document.createElement("li");
+                li.textContent = product;
+                productList.appendChild(li);
+            });
+        }
+
+        showProducts(products);
+
+        searchBox.addEventListener("input", function() {
+            let searchValue = searchBox.value.toLowerCase();
+
+            let filteredProducts = products.filter(function(product) {
+                return product.toLowerCase().includes(searchValue);
+            });
+
+            showProducts(filteredProducts);
+        });
+    </script>
+
+</body>
+</html>
