@@ -1,0 +1,166 @@
+<%- include('partials/header') %>
+
+<!-- hero -->
+
+<section class="hero">
+
+    <!-- hero carousel -->
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+
+        <div class="carousel-inner">
+
+            <!-- slide 1 -->
+            <div class="carousel-item active">
+                <img src="/images/backgroun2.webp" class="d-block w-100" alt="Season Preview collection">
+                <div class="hero-caption"><h1>Season Preview F/W 26-27</h1></div>
+            </div>
+
+            <!-- slide 2 -->
+            <div class="carousel-item">
+                <video class="d-block w-100" autoplay muted loop playsinline aria-label="Autumn winter fashion video">
+                    <source src="/images/slider2.mp4" type="video/mp4">
+                </video>
+                <div class="hero-caption"><h1>FW 2026-2027</h1></div>
+            </div>
+
+            <!-- slide 3 -->
+            <div class="carousel-item">
+                <video class="d-block w-100" autoplay muted loop playsinline aria-label="Fashion collection video">
+                    <source src="/images/slider3.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <!-- slide 4 -->
+            <div class="carousel-item">
+                <video class="d-block w-100" autoplay muted loop playsinline aria-label="Sweats collection video">
+                    <source src="/images/slider.mp4" type="video/mp4">
+                </video>
+                <div class="hero-caption"><h1>SWEATS FW 2026-2027</h1></div>
+            </div>
+
+        </div>
+
+        <!-- indicators -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- category strip -->
+
+<section class="category-strip" aria-label="Shop by category">
+    <a href="#" class="category-card"><img src="/images/tshirt.jpg" alt="T-shirts"><h3>T-SHIRTS</h3></a>
+    <a href="#" class="category-card"><img src="/images/polo.webp" alt="Polos"><h3>POLOS</h3></a>
+    <a href="#" class="category-card"><img src="/images/shirts.webp" alt="Shirts"><h3>SHIRTS</h3></a>
+    <a href="#" class="category-card"><img src="/images/active-wear.webp" alt="Activewear"><h3>ACTIVEWEAR</h3></a>
+    <a href="#" class="category-card"><img src="/images/denim.webp" alt="Denim"><h3>DENIM</h3></a>
+    <a href="#" class="category-card"><img src="/images/trouser.webp" alt="Trousers"><h3>TROUSERS</h3></a>
+    <a href="#" class="category-card"><img src="/images/shirts.webp" alt="Shorts"><h3>SHORTS</h3></a>
+    <a href="#" class="category-card"><img src="/images/sweatshirt.webp" alt="Sweatshirts"><h3>SWEATSHIRTS</h3></a>
+    <a href="#" class="category-card"><img src="/images/out-wear.webp" alt="Outerwear"><h3>OUTERWEAR</h3></a>
+</section>
+
+
+<!-- products from the database -->
+
+<section class="container-fluid px-3 px-md-4 py-4 py-md-5" id="shop">
+
+    <h2 class="mb-4">Shop All</h2>
+
+    <form class="row g-2 mb-3" method="get" action="/#shop">
+        <div class="col-12 col-md-5">
+            <input type="search" class="form-control" name="q" value="<%= q %>" placeholder="Search by name" aria-label="Search by name">
+        </div>
+        <div class="col-6 col-md-3">
+            <select class="form-select" name="category" aria-label="Category">
+                <option value="">All categories</option>
+                <% categories.forEach(item => { %>
+                    <option value="<%= item %>" <%= item === category ? 'selected' : '' %>><%= item %></option>
+                <% }) %>
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <select class="form-select" name="sort" aria-label="Sort by">
+                <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+                <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
+                <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
+            </select>
+        </div>
+        <div class="col-12 col-md-2">
+            <button type="submit" class="btn btn-dark w-100">Search</button>
+        </div>
+    </form>
+
+    <% if (totalInShop === 0) { %>
+        <p class="grid-message">No products available</p>
+    <% } else if (total === 0) { %>
+        <p>Showing 0 of 0 products</p>
+        <p class="grid-message">No products match your search</p>
+    <% } else { %>
+        <p>Showing <%= products.length %> of <%= total %> products</p>
+
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 product-grid">
+            <% products.forEach(product => { %>
+                <%- include('partials/product-card', { product }) %>
+            <% }) %>
+        </div>
+
+        <nav class="mt-4" aria-label="Product pages">
+            <ul class="pagination justify-content-center">
+                <li class="page-item <%= currentPage === 1 ? 'disabled' : '' %>">
+                    <a class="page-link" href="<%= pageLink(Math.max(1, currentPage - 1)) %>">Previous</a>
+                </li>
+                <% for (let number = 1; number <= totalPages; number++) { %>
+                    <li class="page-item <%= number === currentPage ? 'active' : '' %>">
+                        <a class="page-link" href="<%= pageLink(number) %>"><%= number %></a>
+                    </li>
+                <% } %>
+                <li class="page-item <%= currentPage === totalPages ? 'disabled' : '' %>">
+                    <a class="page-link" href="<%= pageLink(Math.min(totalPages, currentPage + 1)) %>">Next</a>
+                </li>
+            </ul>
+        </nav>
+    <% } %>
+
+</section>
+
+
+<!-- shop the mood -->
+
+<section class="py-4 py-md-5">
+
+    <div class="section-head text-center pt-0">
+        <h2>Shop The Mood</h2>
+        <p>Dress for the mood you’re in. Explore curated looks made for every kind of day.</p>
+    </div>
+
+    <div class="container-fluid px-3 px-md-4">
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                <a href="#" class="mood-card">
+                    <img src="/images/offduty.webp" alt="Off Duty Style">
+                    <span>Off Duty</span>
+                </a>
+            </div>
+            <div class="col-12 col-md-6">
+                <a href="#" class="mood-card">
+                    <img src="/images/firstlayer.webp" alt="First Layers Style">
+                    <span>First Layers</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<%- include('partials/newsletter') %>
+
+<%- include('partials/footer') %>

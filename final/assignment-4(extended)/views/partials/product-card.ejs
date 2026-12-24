@@ -1,0 +1,13 @@
+<div class="col">
+    <article class="product-card">
+        <a href="/products/<%= product._id %>"><img src="<%= product.image %>" alt="<%= product.name %>"></a>
+        <h3><%= product.name %></h3>
+        <p class="meta"><%= product.category %></p>
+        <p class="price">PKR <%= product.price.toFixed(2) %></p>
+        <%- include('stock-label', { product }) %>
+        <button type="button" class="btn btn-dark btn-sm w-100 add-to-cart"
+                data-id="<%= product._id %>" data-name="<%= product.name %>"
+                data-price="<%= product.price %>" data-image="<%= product.image %>"
+                <%= product.stock === 0 ? 'disabled' : '' %>>Add to Cart</button>
+    </article>
+</div>
