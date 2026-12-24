@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+
+<!-- register -->
+
+<main class="container py-4 py-md-5">
+    <div class="auth-card">
+
+        <h1 class="h3 mb-4">Create an account</h1>
+
+        <form id="registerForm" novalidate>
+
+            <div class="mb-3">
+                <label for="name" class="form-label">Full name</label>
+                <input type="text" class="form-control" id="name" name="name" autocomplete="name" placeholder="e.g. Ayesha Khan">
+                <div class="invalid-feedback" id="name-error"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" autocomplete="email" placeholder="name@example.com">
+                <div class="invalid-feedback" id="email-error"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" autocomplete="new-password">
+                <div class="invalid-feedback" id="password-error"></div>
+            </div>
+
+            <div class="mb-4">
+                <label for="confirm" class="form-label">Confirm password</label>
+                <input type="password" class="form-control" id="confirm" name="confirm" autocomplete="new-password">
+                <div class="invalid-feedback" id="confirm-error"></div>
+            </div>
+
+            <p class="text-danger small mb-3" id="registerError" hidden></p>
+
+            <button type="submit" class="btn btn-dark w-100 py-3" id="registerBtn">Register</button>
+
+            <p class="small mt-3 mb-0">
+                Already have an account? <a href="/login" class="text-decoration-underline">Log in</a>
+            </p>
+
+        </form>
+
+    </div>
+</main>
+
+
+
+<%- include('partials/footer') %>

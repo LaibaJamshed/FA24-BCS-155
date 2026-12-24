@@ -1,0 +1,195 @@
+<%- include('partials/header') %>
+
+<!-- hero -->
+
+<section class="hero">
+
+    <!-- hero carousel -->
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+
+        <div class="carousel-inner">
+
+            <!-- slide 1 -->
+            <div class="carousel-item active">
+                <img src="/images/backgroun2.webp" class="d-block w-100" alt="Season Preview collection">
+                <div class="hero-caption"><h1>Season Preview F/W 26-27</h1></div>
+            </div>
+
+            <!-- slide 2 -->
+            <div class="carousel-item">
+                <video class="d-block w-100" autoplay muted loop playsinline aria-label="Autumn winter fashion video">
+                    <source src="/images/slider2.mp4" type="video/mp4">
+                </video>
+                <div class="hero-caption"><h1>FW 2026-2027</h1></div>
+            </div>
+
+            <!-- slide 3 -->
+            <div class="carousel-item">
+                <video class="d-block w-100" autoplay muted loop playsinline aria-label="Fashion collection video">
+                    <source src="/images/slider3.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <!-- slide 4 -->
+            <div class="carousel-item">
+                <video class="d-block w-100" autoplay muted loop playsinline aria-label="Sweats collection video">
+                    <source src="/images/slider.mp4" type="video/mp4">
+                </video>
+                <div class="hero-caption"><h1>SWEATS FW 2026-2027</h1></div>
+            </div>
+
+        </div>
+
+        <!-- indicators -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- category strip -->
+
+<section class="category-strip" aria-label="Shop by category">
+    <a href="#" class="category-card"><img src="/images/tshirt.jpg" alt="T-shirts"><h3>T-SHIRTS</h3></a>
+    <a href="#" class="category-card"><img src="/images/polo.webp" alt="Polos"><h3>POLOS</h3></a>
+    <a href="#" class="category-card"><img src="/images/shirts.webp" alt="Shirts"><h3>SHIRTS</h3></a>
+    <a href="#" class="category-card"><img src="/images/active-wear.webp" alt="Activewear"><h3>ACTIVEWEAR</h3></a>
+    <a href="#" class="category-card"><img src="/images/denim.webp" alt="Denim"><h3>DENIM</h3></a>
+    <a href="#" class="category-card"><img src="/images/trouser.webp" alt="Trousers"><h3>TROUSERS</h3></a>
+    <a href="#" class="category-card"><img src="/images/shirts.webp" alt="Shorts"><h3>SHORTS</h3></a>
+    <a href="#" class="category-card"><img src="/images/sweatshirt.webp" alt="Sweatshirts"><h3>SWEATSHIRTS</h3></a>
+    <a href="#" class="category-card"><img src="/images/out-wear.webp" alt="Outerwear"><h3>OUTERWEAR</h3></a>
+</section>
+
+
+<!-- categories in focus -->
+
+<section class="py-4 py-md-5">
+    <div class="container-fluid px-0">
+        <div class="row g-0">
+
+            <div class="col-12 col-lg-4">
+                <img src="/images/focus-category.webp" class="focus-img" alt="Categories in Focus">
+            </div>
+
+            <div class="col-12 col-lg-8 px-3 px-md-4 pt-4 pt-lg-0">
+                <h2 class="mb-4">Categories in Focus</h2>
+
+                <div class="row row-cols-2 row-cols-md-3 g-3 product-grid" data-section="focus">
+                    <% products.filter(p => p.section === 'focus').forEach(product => { %>
+                        <%- include('partials/product-card', { product }) %>
+                    <% }) %>
+                </div>
+
+                <p class="mt-4 mb-0"><a href="#" class="view-all">VIEW ALL COLLECTION <span>&#10230;</span></a></p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- new denim drop -->
+
+<section class="section-head text-center">
+    <h2>New Denim Drop</h2>
+    <p>New fits and fresh washes to switch up your rotation.</p>
+    <a href="#" class="view-all">View All <span>&#10230;</span></a>
+</section>
+
+<section class="banner">
+    <img src="/images/denimbanner.jpeg" alt="New Denim Collection">
+</section>
+
+<section class="container-fluid px-3 px-md-4 py-4 py-md-5">
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 product-grid" data-section="denim">
+                    <% products.filter(p => p.section === 'denim').forEach(product => { %>
+                        <%- include('partials/product-card', { product }) %>
+                    <% }) %>
+                </div>
+</section>
+
+
+<!-- shop the mood -->
+
+<section class="py-4 py-md-5">
+
+    <div class="section-head text-center pt-0">
+        <h2>Shop The Mood</h2>
+        <p>Dress for the mood you’re in. Explore curated looks made for every kind of day.</p>
+    </div>
+
+    <div class="container-fluid px-3 px-md-4">
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                <a href="#" class="mood-card">
+                    <img src="/images/offduty.webp" alt="Off Duty Style">
+                    <span>Off Duty</span>
+                </a>
+            </div>
+            <div class="col-12 col-md-6">
+                <a href="#" class="mood-card">
+                    <img src="/images/firstlayer.webp" alt="First Layers Style">
+                    <span>First Layers</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- footwear -->
+
+<section>
+
+    <div class="section-head">
+        <h2>Footwear</h2>
+        <p class="mb-3">Your go-to footwear for every look</p>
+        <a href="#" class="view-all">View All <span>&#10230;</span></a>
+    </div>
+
+    <div class="banner">
+        <img src="/images/footwearbanner.jpeg" alt="Footwear Collection">
+    </div>
+
+    <div class="container-fluid px-3 px-md-4 py-4 py-md-5">
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 product-grid" data-section="footwear">
+                    <% products.filter(p => p.section === 'footwear').forEach(product => { %>
+                        <%- include('partials/product-card', { product }) %>
+                    <% }) %>
+                </div>
+    </div>
+
+</section>
+
+
+<!-- fall must-haves -->
+
+<section>
+
+    <div class="section-head">
+        <h2>Fall Must-Haves</h2>
+        <p>The styles worth adding to your fall wardrobe.</p>
+    </div>
+
+    <div class="container-fluid px-3 px-md-4 pb-4 pb-md-5">
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 product-grid" data-section="fall">
+                    <% products.filter(p => p.section === 'fall').forEach(product => { %>
+                        <%- include('partials/product-card', { product }) %>
+                    <% }) %>
+                </div>
+    </div>
+
+</section>
+
+
+<%- include('partials/newsletter') %>
+
+<%- include('partials/footer') %>

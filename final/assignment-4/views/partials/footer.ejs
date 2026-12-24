@@ -1,0 +1,47 @@
+<!-- footer -->
+
+<footer class="site-footer">
+    <div class="container-fluid px-4 px-md-5">
+        <div class="row align-items-center">
+
+            <div class="col-12 col-md-7 footer-logo">
+                <a href="/"><img src="/images/logo1.png" alt="Outfitters"></a>
+            </div>
+
+            <div class="col-12 col-md-5">
+                <div class="footer-links">
+
+                    <div class="footer-column">
+                        <a href="#">Shopping Guide</a>
+                        <a href="#">Log In/Sign Up</a>
+                        <a href="#">Exchange &amp; Returns</a>
+                        <a href="#">Shipping &amp; Deliveries</a>
+                        <a href="#">How To Buy</a>
+                        <a href="#">Payment</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <a href="#">About Us</a>
+                        <a href="#">Retail Stores</a>
+                        <a href="#">Contact Us</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<% if (page === 'home') { %>
+<!-- bootstrap js (needed for the carousel) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<% } %>
+
+<!-- my scripts -->
+<script src="/js/api.js"></script>
+<script src="/js/cart.js"></script>
+<% scripts.forEach(script => { %><script src="/js/<%= script %>"></script>
+<% }) %>
+</body>
+</html>

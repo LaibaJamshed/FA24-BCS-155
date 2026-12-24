@@ -1,0 +1,14 @@
+<div class="col">
+    <article class="product-card">
+        <a href="/product/<%= product.id %>"><img src="/<%= product.image %>" alt="<%= product.alt %>"></a>
+        <h3><%= product.name %></h3>
+        <p class="meta"><%= product.fit %></p>
+        <p class="price">PKR <%= product.price.toLocaleString('en-US') %></p>
+        <div class="swatches">
+            <% product.colours.forEach(colour => { %><span class="swatch <%= colour %>"></span><% }) %>
+        </div>
+        <button type="button" class="btn btn-dark btn-sm w-100 add-to-cart"
+                data-id="<%= product.id %>" data-name="<%= product.name %>"
+                data-price="<%= product.price %>" data-image="/<%= product.image %>">Add to Cart</button>
+    </article>
+</div>
