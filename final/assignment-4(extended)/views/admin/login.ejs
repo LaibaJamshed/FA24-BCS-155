@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+
+<main class="container py-4 py-md-5">
+    <div class="auth-card">
+
+        <h1 class="h3 mb-4">Admin login</h1>
+
+        <% errors.forEach(message => { %>
+            <p class="alert alert-danger"><%= message %></p>
+        <% }) %>
+
+        <form method="post" action="/admin/login">
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-dark w-100 py-3">Log in</button>
+        </form>
+
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

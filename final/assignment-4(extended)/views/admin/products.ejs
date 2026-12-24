@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+
+<main class="container py-4 py-md-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Admin products</h1>
+
+        <% if (isAdmin) { %>
+            <form method="post" action="/admin/logout">
+                <button type="submit" class="btn btn-outline-dark">Logout</button>
+            </form>
+        <% } %>
+    </div>
+
+    <p>You are logged in as admin.</p>
+
+</main>
+
+<%- include('../partials/footer') %>
