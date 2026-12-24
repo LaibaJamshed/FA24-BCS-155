@@ -1,65 +1,72 @@
-# Assignment 4 - the Outfitters clone with Express and MongoDB
+# Web Technologies Lab Final - Outfitters
 
-Reference site: Outfitters - https://outfitters.com.pk/
+- **Name:** Laiba Jamshed
+- **Roll number:** FA24-BCS-155
 
-The whole website now runs on **Express**: it serves the pages (EJS templates), the CSS, scripts and images, and the REST API.
-Live Server is no longer needed.
+## Personal numbers
 
-## How to run it
+| Number | Formula (N = 55) | Value |
+|---|---|---|
+| N | last two digits of the roll number | 55 |
+| P (products seeded) | (N mod 5) + 8 | 8 |
+| S (products per page) | (N mod 4) + 4 | 7 |
+| L (low stock limit) | (N mod 6) + 2 | 3 |
 
-You need Node.js (18 or newer) and MongoDB running on your computer. Open a terminal in this folder:
+## How to run
+
+You need Node.js and MongoDB. Copy `.env.example` to `.env` and set the values:
+
+| Variable | Meaning |
+|---|---|
+| `MONGO_URI` | address of the MongoDB database |
+| `PORT` | port of the server (3000 if not set) |
+| `ADMIN_PASSWORD` | password for the admin panel |
+| `SESSION_SECRET` | secret used to sign the session cookie |
 
 ```
-npm install        # installs the packages (first time only)
-npm run seed       # puts the 21 products into the database (first time only)
+npm install
+npm run seed
 npm start
 ```
 
-Then open **http://localhost:3000** in the browser.
+Open http://localhost:3000. The admin panel is at http://localhost:3000/admin/login.
 
-Put the images in `public/images/` (the names are listed in `IMAGES.md`). An internet connection is needed for Bootstrap.
+## Routes
 
-## Pages
+| Method and URL | What it does |
+|---|---|
+| `GET /` | home page with search, category filter, sorting and pages |
+| `GET /products/:id` | one product, or the "Product not found" page |
+| `GET /cart` | shopping cart |
+| `GET /admin/login` | admin login form |
+| `POST /admin/login` | checks the password and starts the admin session |
+| `GET /admin/products` | table of all products (admin) |
+| `GET /admin/products/new` | form for a new product (admin) |
+| `POST /admin/products` | creates a product (admin) |
+| `GET /admin/products/:id/edit` | form to edit a product (admin) |
+| `POST /admin/products/:id` | updates a product (admin) |
+| `POST /admin/products/:id/delete` | deletes a product (admin) |
+| `POST /admin/logout` | destroys the session (admin) |
+| any other URL | 404 page |
 
-| URL | Template |
-|-----|----------|
-| `/` | `views/index.ejs` |
-| `/product/:id` | `views/product.ejs` |
-| `/cart` | `views/cart.ejs` |
-| `/checkout` | `views/checkout.ejs` |
-| `/login` | `views/login.ejs` |
-| `/register` | `views/register.ejs` |
+## Files added or changed
 
-The home and product pages are rendered on the server with data from MongoDB. The cart and the login are kept in the
-browser (`localStorage`), so those parts are handled by the scripts in `public/js`.
+- `app.js` - server, MongoDB connection, sessions, flash messages, 404 and error handlers
+- `package.json`, `package-lock.json` - packages and the start and seed scripts
+- `.env.example`, `.gitignore` - settings placeholders and ignored files
+- `seed.js` - inserts the 8 products
+- `models/Product.js` - product schema
+- `routes/pages.js` - home, product and cart pages
+- `routes/admin.js` - admin login, logout and product management
+- `middleware/requireAdmin.js` - protects the admin routes
+- `middleware/logger.js` - prints every request
+- `views/index.ejs`, `views/product.ejs`, `views/cart.ejs`, `views/message.ejs` - pages
+- `views/admin/login.ejs`, `views/admin/products.ejs`, `views/admin/form.ejs` - admin pages
+- `views/partials/` - `header.ejs`, `footer.ejs`, `newsletter.ejs`, `product-card.ejs`, `stock-label.ejs`, `admin-bar.ejs`
+- `public/css/style.css` - styles, including stock labels and page links
+- `public/js/cart.js`, `public/js/cart-page.js`, `public/js/products.js` - cart in the browser
+- `public/images/` - images of the site
 
-## Folders
+## AI tools used
 
-- `server.js` - starts Express and connects to MongoDB
-- `routes/` - `pages.js` (the website), `products.js`, `auth.js`, `orders.js` (the API)
-- `views/` - the EJS templates; `views/partials/` holds the header, footer, newsletter and product card
-- `public/` - `css/`, `js/` and `images/`
-- `models/`, `middleware/` - database models, request logger and token check
-- `seed.js`, `seedProducts.json` - one-time import of the products
-
-## Settings (`.env` file)
-
-| Name | What it is |
-|------|------------|
-| `PORT` | the port the server listens on (3000) |
-| `MONGO_URI` | where MongoDB is. Change this if yours is somewhere else (for example a MongoDB Atlas link) |
-| `JWT_SECRET` | the secret used to sign the login tokens |
-
-## The API
-
-| Method and URL | Needs login? | What it does | Status codes |
-|----------------|--------------|--------------|--------------|
-| `GET /api/products` | no | all products | 200 |
-| `GET /api/products/:id` | no | one product, for example `/api/products/denim-4` | 200, 404 |
-| `POST /api/auth/register` | no | creates an account (password is hashed with bcrypt) | 201, 400, 409 |
-| `POST /api/auth/login` | no | checks the password, sends back a token | 200, 400, 401 |
-| `POST /api/orders` | **yes** | saves an order for the logged in user | 201, 400, 401, 404 |
-| `GET /api/orders` | **yes** | the orders of the logged in user | 200, 401 |
-
-Protected routes need the header `Authorization: Bearer <token>` (the token comes from the login response).
-
+Claude (Anthropic).
