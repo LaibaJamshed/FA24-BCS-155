@@ -1,0 +1,60 @@
+<%- include('../partials/header') %>
+
+<main class="container py-4 py-md-5">
+
+    <%- include('../partials/admin-bar', { heading }) %>
+
+    <% if (errors.length) { %>
+        <div class="alert alert-danger">
+            <% errors.forEach(message => { %>
+                <div><%= message %></div>
+            <% }) %>
+        </div>
+    <% } %>
+
+    <!-- novalidate: Mongoose does the checking on the server -->
+    <form method="post" action="<%= action %>" novalidate>
+
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" name="name" value="<%= product.name %>">
+        </div>
+
+        <div class="mb-3">
+            <label for="price" class="form-label">Price (PKR)</label>
+            <input type="text" inputmode="decimal" class="form-control" id="price" name="price" value="<%= product.price %>">
+        </div>
+
+        <div class="mb-3">
+            <label for="category" class="form-label">Category</label>
+            <select class="form-select" id="category" name="category">
+                <option value="">Choose a category</option>
+                <% categories.forEach(item => { %>
+                    <option value="<%= item %>" <%= item === product.category ? 'selected' : '' %>><%= item %></option>
+                <% }) %>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="image" class="form-label">Image path</label>
+            <input type="text" class="form-control" id="image" name="image" value="<%= product.image %>" placeholder="/images/fall2.webp">
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="3"><%= product.description %></textarea>
+        </div>
+
+        <div class="mb-4">
+            <label for="stock" class="form-label">Stock</label>
+            <input type="text" inputmode="numeric" class="form-control" id="stock" name="stock" value="<%= product.stock %>">
+        </div>
+
+        <button type="submit" class="btn btn-dark">Save</button>
+        <a href="/admin/products" class="btn btn-outline-dark ms-2">Cancel</a>
+
+    </form>
+
+</main>
+
+<%- include('../partials/footer') %>

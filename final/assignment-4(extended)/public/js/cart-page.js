@@ -7,32 +7,41 @@ const summaryCount = document.getElementById('summaryCount');
 const summaryTotal = document.getElementById('summaryTotal');
 
 
+// turns characters like < and > into plain text, so a product name can never run as HTML
+function escapeHtml(text) {
+    const box = document.createElement('div');
+    box.textContent = text;
+    return box.innerHTML.replace(/"/g, '&quot;');
+}
+
+
 function cartRow(item) {
     const lineTotal = item.price * item.qty;
+    const name = escapeHtml(item.name);
 
     return `
-        <article class="cart-item" data-key="${item.key}">
-            <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+        <article class="cart-item" data-key="${escapeHtml(item.key)}">
+            <img src="${escapeHtml(item.image)}" alt="${name}" class="cart-item-img">
 
             <div class="cart-item-info">
-                <h2 class="cart-item-name">${item.name}</h2>
-                ${item.size ? `<p class="cart-item-meta">Size: ${item.size}</p>` : ''}
+                <h2 class="cart-item-name">${name}</h2>
+                ${item.size ? `<p class="cart-item-meta">Size: ${escapeHtml(item.size)}</p>` : ''}
                 <p class="cart-item-meta">${formatPrice(item.price)} each</p>
             </div>
 
             <div class="qty">
                 <button type="button" class="qty-btn" data-action="decrease"
-                        aria-label="Decrease quantity of ${item.name}" ${item.qty <= 1 ? 'disabled' : ''}>-</button>
+                        aria-label="Decrease quantity of ${name}" ${item.qty <= 1 ? 'disabled' : ''}>-</button>
                 <input type="number" class="qty-input" value="${item.qty}" min="1" max="${MAX_QTY}"
-                       aria-label="Quantity of ${item.name}">
+                       aria-label="Quantity of ${name}">
                 <button type="button" class="qty-btn" data-action="increase"
-                        aria-label="Increase quantity of ${item.name}" ${item.qty >= MAX_QTY ? 'disabled' : ''}>+</button>
+                        aria-label="Increase quantity of ${name}" ${item.qty >= MAX_QTY ? 'disabled' : ''}>+</button>
             </div>
 
             <p class="cart-item-total">${formatPrice(lineTotal)}</p>
 
             <button type="button" class="remove" data-action="remove"
-                    aria-label="Remove ${item.name} from the cart">Remove</button>
+                    aria-label="Remove ${name} from the cart">Remove</button>
         </article>`;
 }
 
